@@ -10,6 +10,7 @@ import { ThemeInjector } from '@/components/ThemeInjector';
 import { InstallPromptProvider } from '@/components/pwa/InstallPromptProvider';
 import { getTheme } from '@/lib/themeStorage';
 import Analytics from '@/components/analytics/Analytics';
+import { Analytics as VercelAnalytics } from '@vercel/analytics/next';
 
 const displayFont = Space_Grotesk({
   subsets:  ['latin'],
@@ -54,6 +55,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ThemeProvider>
           <InstallPromptProvider logoUrl={theme.logoUrl} leagueName={theme.leagueName}>
             <Analytics />
+            <VercelAnalytics />
             <div className="flex min-h-screen flex-col">
               <Navbar logoUrl={theme.logoUrl} leagueName={theme.leagueName} />
               <main className="flex-1 pb-[env(safe-area-inset-bottom)]">
